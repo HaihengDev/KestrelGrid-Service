@@ -1,20 +1,28 @@
-import { useState, useEffect, useCallback } from 'react';
-import { readAll } from "../endpoints/api.ts";
+import { useCallback, useEffect, useState } from 'react';
+import { ApiError, readAll } from '../endpoints/api';
 
-interface UseFetchResult<T> {
+export interface UseFetchResult<T> {
     data: T[];
+    error: ApiError | Error | null;
     loading: boolean;
-    error: string | null;
+    isError: boolean;
     refetch: () => void;
+}
+
+function isAbortError(err: unknown, signal: AbortSignal): boolean {
+    if (signal.aborted) {
+        return true;
+    }
+    return err instanceof DOMException && err.name === 'AbortError';
 }
 
 export function useFetch<T = unknown>(path: string): UseFetchResult<T> {
     const [data, setData] = useState<T[]>([]);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<ApiError | Error | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [trigger, setTrigger] = useState<number>(0);
 
-    const refetch: () => void = useCallback((): void => {
+    const refetch = useCallback((): void => {
         setTrigger((prev: number): number => prev + 1);
     }, []);
 
@@ -26,22 +34,27 @@ export function useFetch<T = unknown>(path: string): UseFetchResult<T> {
             setError(null);
 
             try {
-                const result: T[] = await readAll<T>(path, controller.signal);
-                if (!controller.signal.aborted) {
-                    setData(Array.isArray(result) ? result : []);
-                }
-            } catch (err: unknown) {
-                if (err instanceof DOMException && err.name === 'AbortError') {
+                const result = await readAll<T>(path, controller.signal);
+
+                if (controller.signal.aborted) {
                     return;
                 }
-                if (!controller.signal.aborted) {
-                    setError(err instanceof Error ? err.message : 'Something went wrong.');
-                    setData([]);
+
+                setData(Array.isArray(result) ? result : []);
+                setLoading(false);
+            } catch (err: unknown) {
+                if (isAbortError(err, controller.signal)) {
+                    return;
                 }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
+
+                const normalizedError =
+                    err instanceof Error
+                        ? err
+                        : new Error('Failed to fetch data.');
+
+                setError(normalizedError);
+                setData([]);
+                setLoading(false);
             }
         }
 
@@ -56,6 +69,7 @@ export function useFetch<T = unknown>(path: string): UseFetchResult<T> {
         data,
         error,
         loading,
+        isError: error !== null,
         refetch,
     };
 }
