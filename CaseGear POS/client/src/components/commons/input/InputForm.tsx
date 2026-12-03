@@ -1,25 +1,40 @@
 import type { FormEvent, ReactElement } from 'react';
 import { X } from 'lucide-react';
 import type { IForm } from '../../../config/input.ts';
+import type { ApiError } from '../../../endpoints/api';
 import Input from './Input';
 import './style.css';
+
+export type FormValues = Record<string, FormDataEntryValue>;
 
 interface InputProp {
     title?: string;
     inputs: IForm[];
+    isPending?: boolean;
+    error?: ApiError | Error | null;
     onClose: () => void;
-    onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
+    onSubmit?: (values: FormValues) => void | Promise<void>;
 }
 
 export default function InputForm({
     title = 'Add Product',
     inputs,
+    isPending = false,
+    error = null,
     onClose,
     onSubmit,
 }: InputProp): ReactElement {
-    const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
+    const handleSubmit = async (
+        e: FormEvent<HTMLFormElement>,
+    ): Promise<void> => {
         e.preventDefault();
-        onSubmit?.(e);
+        if (isPending) {
+            return;
+        }
+
+        const formData = new FormData(e.currentTarget);
+        const values: FormValues = Object.fromEntries(formData.entries());
+        await onSubmit?.(values);
     };
 
     return (
@@ -35,6 +50,7 @@ export default function InputForm({
                         type="button"
                         className="input-form__close"
                         onClick={onClose}
+                        disabled={isPending}
                         aria-label="Close form"
                     >
                         <X size={18} />
@@ -49,16 +65,27 @@ export default function InputForm({
                     )}
                 </div>
 
+                {error && (
+                    <p className="input-form__error" role="alert">
+                        {error.message}
+                    </p>
+                )}
+
                 <section className="btn-wrapper">
                     <button
                         type="button"
                         className="btn-wrapper__cancel"
                         onClick={onClose}
+                        disabled={isPending}
                     >
                         Cancel
                     </button>
-                    <button type="submit" className="btn-wrapper__submit">
-                        Submit
+                    <button
+                        type="submit"
+                        className="btn-wrapper__submit"
+                        disabled={isPending}
+                    >
+                        {isPending ? 'Saving...' : 'Submit'}
                     </button>
                 </section>
             </form>

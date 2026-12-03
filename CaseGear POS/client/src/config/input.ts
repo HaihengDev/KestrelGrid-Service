@@ -75,7 +75,7 @@ export const categoryInputs: IForm[] = [
         id: 'category-id',
         label: 'Category Id: ',
         type: 'text',
-        name: 'categoryName',
+        name: 'categoryId',
     },
     {
         id: 'category-name',
