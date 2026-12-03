@@ -46,6 +46,7 @@
     color: var(--status-danger);
     text-align: center;
     box-shadow: var(--shadow-xs);
+    transform: translateX(180%);
 }
 
 .product-card-list__error p {
@@ -66,7 +67,9 @@
     border: none;
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+    transition:
+        background-color 0.15s ease,
+        transform 0.1s ease;
 }
 
 .product-card-list__error button:hover {

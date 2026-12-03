@@ -5,7 +5,7 @@ import Error from './Error';
 interface Props<T> {
     data: T[] | null | undefined;
     loading: boolean;
-    error: string | null | undefined;
+    error: string | Error | null | undefined;
     refetch: () => void;
     children: (items: T[]) => ReactNode;
     emptyMessage?: string;
@@ -24,7 +24,12 @@ export default function AsyncState<T>({
     }
 
     if (error) {
-        return <Error error={error} refetch={refetch} />
+        const errorMessage =
+            typeof error === 'string'
+                ? error
+                : error.message || 'Something went wrong. Please try again.';
+
+        return <Error error={errorMessage} refetch={refetch} />;
     }
 
     if (!data || data.length === 0) {
