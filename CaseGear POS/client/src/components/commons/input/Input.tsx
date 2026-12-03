@@ -1,6 +1,6 @@
-import type { ReactElement } from "react";
-import type { IForm } from "../../../config/Input";
-import "./style.css";
+import type { ReactElement } from 'react';
+import type { IForm } from '../../../config/input.ts';
+import './style.css';
 
 export default function Input({
     id,
@@ -22,9 +22,9 @@ export default function Input({
                 id={id}
                 type={type}
                 name={name}
-                min={type === "number" ? min : undefined}
-                max={type === "number" ? max : undefined}
-                step={type === "number" ? step : undefined}
+                min={type === 'number' ? min : undefined}
+                max={type === 'number' ? max : undefined}
+                step={type === 'number' ? step : undefined}
                 placeholder={placeholder}
                 className="input-wrapper__field"
             />

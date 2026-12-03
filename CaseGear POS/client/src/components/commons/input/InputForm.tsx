@@ -1,8 +1,8 @@
-import type { FormEvent, ReactElement } from "react";
-import { X } from "lucide-react";
-import type { IForm } from "../../../config/Input";
-import Input from "./Input";
-import "./style.css";
+import type { FormEvent, ReactElement } from 'react';
+import { X } from 'lucide-react';
+import type { IForm } from '../../../config/input.ts';
+import Input from './Input';
+import './style.css';
 
 interface InputProp {
     title?: string;
@@ -12,7 +12,7 @@ interface InputProp {
 }
 
 export default function InputForm({
-    title = "Add Product",
+    title = 'Add Product',
     inputs,
     onClose,
     onSubmit,

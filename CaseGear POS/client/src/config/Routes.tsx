@@ -12,6 +12,8 @@ import AddProductPage from '../pages/product-page/AddProductPage';
 import UpdateProductPage from '../pages/sub-menu/UpdatePage.tsx';
 import DeleteProductPage from '../pages/sub-menu/DeletePage.tsx';
 
+import AddCategoryPage from '../pages/category-page/AddCategoryPage';
+
 export interface IRoute {
     path: string;
     element: ReactElement;
@@ -31,8 +33,16 @@ export const routes: IRoute[] = [
         element: <ProductPage />,
     },
     {
+        path: '/add-product',
+        element: <AddProductPage />,
+    },
+    {
         path: '/categories',
         element: <CategoryPage />,
+    },
+    {
+        path: '/add-category',
+        element: <AddCategoryPage />,
     },
     {
         path: '/orders',
@@ -41,10 +51,6 @@ export const routes: IRoute[] = [
     {
         path: '/settings',
         element: <SettingPage />,
-    },
-    {
-        path: '/add-product',
-        element: <AddProductPage />,
     },
     {
         path: '/update-product',

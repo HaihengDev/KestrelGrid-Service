@@ -69,3 +69,24 @@ export const productInputs: IForm[] = [
         placeholder: "coffee",
     },
 ];
+
+export const categoryInputs: IForm[] = [
+    {
+        id: 'category-id',
+        label: 'Category Id: ',
+        type: 'text',
+        name: 'categoryName',
+    },
+    {
+        id: 'category-name',
+        label: 'Category Name: ',
+        type: 'text',
+        name: 'categoryName'
+    },
+    {
+        id: 'category-image',
+        label: 'Category Image: ',
+        type: 'text',
+        name: 'categoryImage',
+    }
+]

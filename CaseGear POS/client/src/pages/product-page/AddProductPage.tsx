@@ -6,7 +6,7 @@ import ProductCardListView from '../../components/product-card/list-view/Product
 import ActionButton from '../../components/commons/input/ActionButton';
 import { Plus } from 'lucide-react';
 import InputForm from '../../components/commons/input/InputForm';
-import { productInputs } from '../../config/Input';
+import { productInputs } from '../../config/input.ts';
 
 function Page(): ReactElement {
     const [isMenu, setIsMenu] = useState<boolean>(true);

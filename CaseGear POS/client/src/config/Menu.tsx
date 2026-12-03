@@ -1,11 +1,11 @@
-import type {ReactElement} from "react";
+import type { ReactElement } from 'react';
 import {
     ArrowLeftRight,
     ChartBarBig,
     ChartNoAxesCombined,
     PackageCheck,
-    Settings
-} from "lucide-react";
+    Settings,
+} from 'lucide-react';
 
 export interface ISubMenu {
     path: string;
@@ -24,7 +24,7 @@ export const menus: IMenu[] = [
     {
         path: '/',
         label: 'Dashboard',
-        icon: <ChartNoAxesCombined />
+        icon: <ChartNoAxesCombined />,
     },
     {
         path: '/products',
@@ -33,7 +33,7 @@ export const menus: IMenu[] = [
         children: [
             {
                 path: '/products',
-                label: 'View All Products'
+                label: 'View All Products',
             },
             {
                 path: '/add-product',
@@ -41,27 +41,37 @@ export const menus: IMenu[] = [
             },
             {
                 path: '/update-product',
-                label: 'Update Product'
+                label: 'Update Product',
             },
             {
                 path: '/delete-product',
-                label: 'Delete Product'
-            }
-        ]
+                label: 'Delete Product',
+            },
+        ],
     },
     {
         path: '/categories',
         label: 'Categories',
-        icon: <ChartBarBig />
+        icon: <ChartBarBig />,
+        children: [
+            {
+                path: '/categories',
+                label: 'View All Categories',
+            },
+            {
+                path: '/add-category',
+                label: 'Add Category',
+            },
+        ],
     },
     {
         path: '/orders',
         label: 'Orders',
-        icon: <ArrowLeftRight />
+        icon: <ArrowLeftRight />,
     },
     {
         path: '/settings',
         label: 'Settings',
-        icon: <Settings />
-    }
+        icon: <Settings />,
+    },
 ];
