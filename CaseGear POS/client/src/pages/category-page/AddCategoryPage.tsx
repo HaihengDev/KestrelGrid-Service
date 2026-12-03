@@ -3,7 +3,7 @@ import AddPage from '../../pages/sub-menu/AddPage';
 import PageHeader from '../../components/commons/page-header/PageHeader';
 import ActionButton from '../../components/commons/input/ActionButton';
 import { Plus } from 'lucide-react';
-import CategoryCardList from '../../components/category-card/menu-view/CategoryCardList';
+import CategoryCardList from '../../components/features/category-card/menu-view/CategoryCardList';
 import InputForm, {
     type FormValues,
 } from '../../components/commons/input/InputForm';

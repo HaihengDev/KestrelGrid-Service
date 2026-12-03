@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { ICategory } from "../../../types/category.interface";
+import type { ICategory } from "../../../../types/category.interface.ts";
 import "./style.css";
 
 interface Props extends ICategory {

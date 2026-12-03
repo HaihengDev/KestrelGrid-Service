@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
-import { useFetch } from '../../../hooks/useFetch';
-import type { IProduct } from '../../../types/product.interface';
-import ProductCard from './ProductCard';
-import AsyncState from '../../commons/async-state/AsyncState';
+import { useFetch } from '../../../../hooks/useFetch.ts';
+import type { IProduct } from '../../../../types/product.interface.ts';
+import ProductCard from './ProductCard.tsx';
+import AsyncState from '../../../commons/async-state/AsyncState.tsx';
 
 export default function ProductCardList(): ReactElement {
     const {

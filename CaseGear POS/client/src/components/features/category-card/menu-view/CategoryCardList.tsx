@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
-import { useFetch } from '../../../hooks/useFetch';
-import type { ICategory } from '../../../types/category.interface';
-import type { IProduct } from '../../../types/product.interface';
-import AsyncState from '../../commons/async-state/AsyncState';
+import { useFetch } from '../../../../hooks/useFetch';
+import type { ICategory } from '../../../../types/category.interface';
+import type { IProduct } from '../../../../types/product.interface';
+import AsyncState from '../../../commons/async-state/AsyncState';
 import CategoryCard from './CategoryCard';
 import './style.css';
 
@@ -24,13 +24,15 @@ export default function CategoryCardList(): ReactElement {
                 loading={loading}
                 refetch={refetch}
             >
-                {(categories: ICategory[]): ReactElement => (
+                {(items: ICategory[]): ReactElement => (
                     <ul>
-                        {categories.map((category) => (
-                            <CategoryCard
-                                {...category}
-                                productsLength={products.length}
-                            />
+                        {items.map((category) => (
+                            <li key={category.categoryId}>
+                                <CategoryCard
+                                    {...category}
+                                    productsLength={products.length}
+                                />
+                            </li>
                         ))}
                     </ul>
                 )}

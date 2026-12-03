@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { IProduct } from '../../../types/product.interface.ts';
+import type { IProduct } from '../../../../types/product.interface.ts';
 import './style.css';
 
 export default function ProductCard({
