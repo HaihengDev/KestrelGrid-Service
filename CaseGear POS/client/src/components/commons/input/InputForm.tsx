@@ -1,29 +1,29 @@
 import type { FormEvent, ReactElement } from 'react';
 import { X } from 'lucide-react';
-import type { IForm } from '../../../config/input.ts';
+import type { IForm } from '../../../types/form.interface';
 import type { ApiError } from '../../../endpoints/api';
 import Input from './Input';
 import './style.css';
 
 export type FormValues = Record<string, FormDataEntryValue>;
 
-interface InputProp {
+interface InputProp<T> {
     title?: string;
-    inputs: IForm[];
+    inputs: IForm<T>[];
     isPending?: boolean;
     error?: ApiError | Error | null;
     onClose: () => void;
     onSubmit?: (values: FormValues) => void | Promise<void>;
 }
 
-export default function InputForm({
+export default function InputForm<T = unknown>({
     title = 'Add Product',
     inputs,
     isPending = false,
     error = null,
     onClose,
     onSubmit,
-}: InputProp): ReactElement {
+}: InputProp<T[]>): ReactElement {
     const handleSubmit = async (
         e: FormEvent<HTMLFormElement>,
     ): Promise<void> => {
@@ -59,7 +59,7 @@ export default function InputForm({
 
                 <div className="input-form__fields">
                     {inputs.map(
-                        (input: IForm): ReactElement => (
+                        (input: IForm<T[]>): ReactElement => (
                             <Input key={input.id} {...input} />
                         ),
                     )}

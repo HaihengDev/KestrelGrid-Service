@@ -7,7 +7,7 @@ import CategoryCardList from '../../components/features/category-card/menu-view/
 import InputForm, {
     type FormValues,
 } from '../../components/commons/input/InputForm';
-import { categoryInputs } from '../../config/input';
+import { categoryInputs } from '../../config/input-forms/category.input';
 import { useCreate } from '../../hooks/useCreate';
 import type { ICategory } from '../../types/category.interface';
 

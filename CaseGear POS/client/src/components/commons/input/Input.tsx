@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
-import type { IForm } from '../../../config/input.ts';
+import type { IForm } from '../../../types/form.interface';
 import './style.css';
 
-export default function Input({
+export default function Input<T = unknown>({
     id,
     label,
     type,
@@ -11,14 +11,24 @@ export default function Input({
     max,
     step,
     placeholder,
-}: IForm): ReactElement {
+    options,
+}: IForm<T>): ReactElement {
     return (
         <div className="input-wrapper">
             <label htmlFor={id} className="input-wrapper__label">
                 {label}
             </label>
 
-            <input
+            {type === 'options' ? (
+                <select id={id} name={name} className="input-wrapper__field" required>
+                    <option value="">Select a category</option>
+                    {options?.map((option) => (
+                        <option key={String(option)} value={String(option)}>
+                            {String(option)}
+                        </option>
+                    ))}
+                </select>
+            ) : <input
                 id={id}
                 type={type}
                 name={name}
@@ -27,7 +37,7 @@ export default function Input({
                 step={type === 'number' ? step : undefined}
                 placeholder={placeholder}
                 className="input-wrapper__field"
-            />
+            />}
         </div>
     );
 }

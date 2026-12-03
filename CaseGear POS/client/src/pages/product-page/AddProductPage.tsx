@@ -8,8 +8,10 @@ import ActionButton from '../../components/commons/input/ActionButton';
 import InputForm, {
     type FormValues,
 } from '../../components/commons/input/InputForm';
-import { productInputs } from '../../config/input.ts';
+import { getProductInputs } from '../../config/input-forms/product.input';
 import { useCreate } from '../../hooks/useCreate';
+import { useFetch } from '../../hooks/useFetch';
+import type { ICategory } from '../../types/category.interface';
 
 interface Product {
     id: string;
@@ -43,6 +45,8 @@ function Page(): ReactElement {
     const [isMenu, setIsMenu] = useState<boolean>(true);
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [refreshKey, setRefreshKey] = useState<number>(0);
+    const { data: categories } = useFetch<ICategory>('categories');
+    const productInputs = getProductInputs(categories.map((category) => category.categoryName));
 
     const { mutate, isPending, error, reset } = useCreate<
         Product,
