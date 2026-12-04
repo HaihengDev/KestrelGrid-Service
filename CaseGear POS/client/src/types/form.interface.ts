@@ -1,3 +1,8 @@
+export interface ISelectOption {
+    label: string;
+    value: string;
+}
+
 export interface IForm<T = unknown> {
     id: string;
     label: string;
@@ -8,6 +13,6 @@ export interface IForm<T = unknown> {
     max?: number;
     step?: number;
     value?: string;
-    options?: T[];
+    options?: (T | ISelectOption)[];
     onChange?: () => void;
 }

@@ -23,7 +23,7 @@ export default function InputForm<T = unknown>({
     error = null,
     onClose,
     onSubmit,
-}: InputProp<T[]>): ReactElement {
+}: InputProp<T>): ReactElement {
     const handleSubmit = async (
         e: FormEvent<HTMLFormElement>,
     ): Promise<void> => {
@@ -59,7 +59,7 @@ export default function InputForm<T = unknown>({
 
                 <div className="input-form__fields">
                     {inputs.map(
-                        (input: IForm<T[]>): ReactElement => (
+                            (input: IForm<T>): ReactElement => (
                             <Input key={input.id} {...input} />
                         ),
                     )}

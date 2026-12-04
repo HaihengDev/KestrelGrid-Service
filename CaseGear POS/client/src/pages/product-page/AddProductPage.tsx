@@ -46,7 +46,7 @@ function Page(): ReactElement {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [refreshKey, setRefreshKey] = useState<number>(0);
     const { data: categories } = useFetch<ICategory>('categories');
-    const productInputs = getProductInputs(categories.map((category) => category.categoryName));
+    const productInputs = getProductInputs(categories);
 
     const { mutate, isPending, error, reset } = useCreate<
         Product,

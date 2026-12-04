@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import type { IForm } from '../../../types/form.interface';
+import type { IForm, ISelectOption } from '../../../types/form.interface';
 import './style.css';
 
 export default function Input<T = unknown>({
@@ -22,11 +22,18 @@ export default function Input<T = unknown>({
             {type === 'options' ? (
                 <select id={id} name={name} className="input-wrapper__field" required>
                     <option value="">Select a category</option>
-                    {options?.map((option) => (
-                        <option key={String(option)} value={String(option)}>
-                            {String(option)}
-                        </option>
-                    ))}
+                    {options?.map((option) => {
+                        const selectOption =
+                            typeof option === 'object' && option !== null
+                                ? (option as ISelectOption)
+                                : { label: String(option), value: String(option) };
+
+                        return (
+                            <option key={selectOption.value} value={selectOption.value}>
+                                {selectOption.label}
+                            </option>
+                        );
+                    })}
                 </select>
             ) : <input
                 id={id}

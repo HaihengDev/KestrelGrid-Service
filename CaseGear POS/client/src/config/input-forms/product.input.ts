@@ -1,6 +1,9 @@
-import type { IForm } from '../../types/form.interface';
+import type { IForm, ISelectOption } from '../../types/form.interface';
+import type { ICategory } from '../../types/category.interface';
 
-export const getProductInputs = (categories: string[]): IForm<string>[] => [
+export const getProductInputs = (
+    categories: ICategory[],
+): IForm<string | ISelectOption>[] => [
     {
         id: 'product-id',
         label: 'Product Id: ',
@@ -54,7 +57,10 @@ export const getProductInputs = (categories: string[]): IForm<string>[] => [
         id: 'category',
         label: 'Category: ',
         type: 'options',
-        options: categories,
+        options: categories.map((category) => ({
+            label: category.categoryName,
+            value: category.categoryId,
+        })),
         name: 'category',
     },
 ];
