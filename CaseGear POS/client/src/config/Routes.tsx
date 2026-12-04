@@ -13,6 +13,7 @@ import UpdateProductPage from '../pages/sub-menu/UpdatePage.tsx';
 import DeleteProductPage from '../pages/sub-menu/DeletePage.tsx';
 
 import AddCategoryPage from '../pages/category-page/AddCategoryPage';
+import CategoryDetailPage from '../pages/category-page/CategoryDetailPage.tsx';
 
 export interface IRoute {
     path: string;
@@ -39,6 +40,10 @@ export const routes: IRoute[] = [
     {
         path: '/categories',
         element: <CategoryPage />,
+    },
+    {
+        path: '/categories/:categoryId',
+        element: <CategoryDetailPage />,
     },
     {
         path: '/add-category',

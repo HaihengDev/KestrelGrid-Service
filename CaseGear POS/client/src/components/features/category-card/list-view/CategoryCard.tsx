@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { ICategory } from '../../../../types/category.interface';
 import './style.css';
 
@@ -12,8 +13,10 @@ export default function CategoryCard({
     categoryImage,
     productsLength,
 }: Props): ReactElement {
+    const navigate = useNavigate();
+
     return (
-        <figure>
+        <figure onClick={() => navigate(`/categories/${categoryId}`)}>
             <div>
                 <img
                     src={categoryImage}
