@@ -1,17 +1,17 @@
 import { useState, type ReactElement } from 'react';
 import { Plus } from 'lucide-react';
-import AddPage from '../sub-menu/AddPage';
-import PageHeader from '../../components/commons/page-header/PageHeader';
-import ProductCardMenuView from '../../components/features/product-card/menu-view/ProductCardList';
-import ProductCardListView from '../../components/features/product-card/list-view/ProductCardList';
-import ActionButton from '../../components/commons/input/ActionButton';
+import AddPage from '../../sub-menu/AddPage';
+import PageHeader from '../../../components/commons/page-header/PageHeader';
+import ProductCardMenuView from '../../../components/features/product-card/menu-view/ProductCardList';
+import ProductCardListView from '../../../components/features/product-card/list-view/ProductCardList';
+import ActionButton from '../../../components/commons/input/ActionButton';
 import InputForm, {
     type FormValues,
-} from '../../components/commons/input/InputForm';
-import { getProductInputs } from '../../config/input-forms/product.input';
-import { useCreate } from '../../hooks/useCreate';
-import { useFetch } from '../../hooks/useFetch';
-import type { ICategory } from '../../types/category.interface';
+} from '../../../components/commons/input/InputForm';
+import { getProductInputs } from '../../../config/input-forms/product.input';
+import { useCreate } from '../../../hooks/useCreate';
+import { useFetch } from '../../../hooks/useFetch';
+import type { ICategory } from '../../../types/category.interface';
 
 interface Product {
     id: string;

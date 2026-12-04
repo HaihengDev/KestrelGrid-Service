@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { useParams } from 'react-router-dom';
-import ProductCardList from '../../components/features/product-card/list-view/ProductCardList';
+import ProductCardList from '../../../components/features/product-card/list-view/ProductCardList';
 
 function Page(): ReactElement {
     const params = useParams();

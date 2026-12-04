@@ -1,19 +1,19 @@
 import type { ReactElement } from 'react';
 
 import DashboardPage from '../pages/DashboardPage';
-import CategoryPage from '../pages/category-page/CategoryPage';
+import CategoryPage from '../pages/features/category-page/CategoryPage';
 import OrderPage from '../pages/OrderPage';
 import SettingPage from '../pages/SettingPage';
 import NotFoundPage from '../pages/not-found-page/NotFoundPage.tsx';
 
-import ProductPage from '../pages/product-page/ProductPage';
+import ProductPage from '../pages/features/product-page/ProductPage';
 
-import AddProductPage from '../pages/product-page/AddProductPage';
+import AddProductPage from '../pages/features/product-page/AddProductPage';
 import UpdateProductPage from '../pages/sub-menu/UpdatePage.tsx';
 import DeleteProductPage from '../pages/sub-menu/DeletePage.tsx';
 
-import AddCategoryPage from '../pages/category-page/AddCategoryPage';
-import CategoryDetailPage from '../pages/category-page/CategoryDetailPage.tsx';
+import AddCategoryPage from '../pages/features/category-page/AddCategoryPage';
+import CategoryDetailPage from '../pages/features/category-page/CategoryDetailPage.tsx';
 
 export interface IRoute {
     path: string;
