@@ -24,7 +24,7 @@ export default function CategoryCardList(): ReactElement {
                 refetch={refetch}
             >
                 {(categories: ICategory[]): ReactElement => (
-                    <ul>
+                    <ul className="category-list">
                         {categories.map((category) => (
                             <li key={category.categoryId}>
                                 <CategoryCard
