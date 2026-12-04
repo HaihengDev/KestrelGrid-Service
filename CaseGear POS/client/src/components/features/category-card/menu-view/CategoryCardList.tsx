@@ -30,7 +30,13 @@ export default function CategoryCardList(): ReactElement {
                             <li key={category.categoryId}>
                                 <CategoryCard
                                     {...category}
-                                    productsLength={products.length}
+                                    productsLength={
+                                        products.filter(
+                                            (p) =>
+                                                p.category ===
+                                                category.categoryId,
+                                        ).length ?? 0
+                                    }
                                 />
                             </li>
                         ))}
