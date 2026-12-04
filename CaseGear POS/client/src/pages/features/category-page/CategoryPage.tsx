@@ -1,8 +1,8 @@
 import { useState, type ReactElement } from 'react';
-import ViewPage from '../sub-menu/ViewPage';
-import PageHeader from '../../components/commons/page-header/PageHeader';
-import CategoryCardMenuView from '../../components/features/category-card/menu-view/CategoryCardList';
-import CategoryCardListView from '../../components/features/category-card/list-view/CategoryCardList';
+import ViewPage from '../../sub-menu/ViewPage.tsx';
+import PageHeader from '../../../components/commons/page-header/PageHeader.tsx';
+import CategoryCardMenuView from '../../../components/features/category-card/menu-view/CategoryCardList.tsx';
+import CategoryCardListView from '../../../components/features/category-card/list-view/CategoryCardList.tsx';
 
 function Page(): ReactElement {
     const [isMenu, setIsMenu] = useState<boolean>(true);
