@@ -1,4 +1,4 @@
-export interface IForm<T> {
+export interface IForm<T = unknown> {
     id: string;
     label: string;
     type: string;
