@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement } from 'react';
 import type { IProduct } from '../../../../types/product.interface.ts';
 import './style.css';
 
@@ -9,7 +9,7 @@ export default function ProductCard({
     stock,
     price,
     discount,
-    category
+    category,
 }: IProduct): ReactElement {
     const hasDiscount: boolean = discount > 0;
     const newPrice: number = hasDiscount
@@ -21,8 +21,8 @@ export default function ProductCard({
     const stockStateClass: string = isOutOfStock
         ? 'product-card__stock-value--out'
         : isLowStock
-            ? 'product-card__stock-value--low'
-            : 'product-card__stock-value--in';
+          ? 'product-card__stock-value--low'
+          : 'product-card__stock-value--in';
 
     return (
         <figure className="product-card" data-product-id={productId}>
@@ -35,17 +35,21 @@ export default function ProductCard({
                 />
 
                 {hasDiscount && (
-                    <span className="product-card__discount-badge">-{discount}%</span>
+                    <span className="product-card__discount-badge">
+                        -{discount}%
+                    </span>
                 )}
             </div>
 
             <div className="product-card__body">
-                <span className="product-card__category">{category}</span>
+                <span className="product-card__category">{productId}</span>
                 <h3 className="product-card__title">{productName}</h3>
 
                 <section className="product-card__stock-wrapper">
                     <span className="product-card__stock-label">Stock:</span>
-                    <span className={`product-card__stock-value ${stockStateClass}`}>
+                    <span
+                        className={`product-card__stock-value ${stockStateClass}`}
+                    >
                         {isOutOfStock ? 'Out of stock' : `${stock} left`}
                     </span>
                 </section>
@@ -54,8 +58,12 @@ export default function ProductCard({
                     <span className="product-card__price-label">Price:</span>
                     {hasDiscount ? (
                         <div className="product-card__price-group">
-                            <del className="product-card__old-price">${price}</del>
-                            <b className="product-card__new-price">${newPrice}</b>
+                            <del className="product-card__old-price">
+                                ${price}
+                            </del>
+                            <b className="product-card__new-price">
+                                ${newPrice}
+                            </b>
                         </div>
                     ) : (
                         <div className="product-card__price-group">
