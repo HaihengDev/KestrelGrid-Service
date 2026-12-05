@@ -9,8 +9,6 @@ import NotFoundPage from '../pages/not-found-page/NotFoundPage.tsx';
 import ProductPage from '../pages/features/product-page/ProductPage';
 
 import AddProductPage from '../pages/features/product-page/AddProductPage';
-import UpdateProductPage from '../pages/sub-menu/UpdatePage.tsx';
-import DeleteProductPage from '../pages/sub-menu/DeletePage.tsx';
 
 import AddCategoryPage from '../pages/features/category-page/AddCategoryPage';
 import CategoryDetailPage from '../pages/features/category-page/CategoryDetailPage.tsx';
@@ -56,14 +54,6 @@ export const routes: IRoute[] = [
     {
         path: '/settings',
         element: <SettingPage />,
-    },
-    {
-        path: '/update-product',
-        element: <UpdateProductPage />,
-    },
-    {
-        path: '/delete-product',
-        element: <DeleteProductPage />,
     },
     {
         path: '*',

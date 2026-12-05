@@ -39,14 +39,6 @@ export const menus: IMenu[] = [
                 path: '/add-product',
                 label: 'Add Product',
             },
-            {
-                path: '/update-product',
-                label: 'Update Product',
-            },
-            {
-                path: '/delete-product',
-                label: 'Delete Product',
-            },
         ],
     },
     {
