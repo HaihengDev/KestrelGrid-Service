@@ -2,6 +2,11 @@ import type { ReactElement } from 'react';
 import type { IProduct } from '../../../../types/product.interface.ts';
 import './style.css';
 
+interface IProductCardProps extends IProduct {
+    onDelete?: (productId: IProduct['productId']) => void;
+    onUpdate?: (productId: IProduct['productId']) => void;
+}
+
 export default function ProductCard({
     productId,
     productName,
@@ -10,7 +15,9 @@ export default function ProductCard({
     price,
     discount,
     category,
-}: IProduct): ReactElement {
+    onDelete,
+    onUpdate,
+}: IProductCardProps): ReactElement {
     const hasDiscount: boolean = discount > 0;
     const newPrice: number = hasDiscount
         ? Number((price - (price * discount) / 100).toFixed(2))
@@ -19,59 +26,68 @@ export default function ProductCard({
     const isOutOfStock: boolean = stock <= 0;
     const isLowStock: boolean = stock > 0 && stock <= 5;
     const stockStateClass: string = isOutOfStock
-        ? 'product-card__stock-value--out'
+        ? 'menu-card__stock--out'
         : isLowStock
-          ? 'product-card__stock-value--low'
-          : 'product-card__stock-value--in';
+          ? 'menu-card__stock--low'
+          : 'menu-card__stock--in';
 
     return (
-        <figure className="product-card" data-product-id={productId}>
-            <div className="product-card__media">
+        <article
+            className={`menu-card ${isOutOfStock ? 'menu-card--unavailable' : ''}`}
+            data-product-id={productId}
+        >
+            <div className="menu-card__media">
                 <img
-                    className="product-card__image"
+                    className="menu-card__image"
                     src={image}
                     alt={`${productName} - ${category}`}
-                    aria-label="product-image"
                 />
 
                 {hasDiscount && (
-                    <span className="product-card__discount-badge">
-                        -{discount}%
-                    </span>
+                    <span className="menu-card__badge">-{discount}%</span>
                 )}
             </div>
 
-            <div className="product-card__body">
-                <span className="product-card__category">{productId}</span>
-                <h3 className="product-card__title">{productName}</h3>
-
-                <section className="product-card__stock-wrapper">
-                    <span className="product-card__stock-label">Stock:</span>
-                    <span
-                        className={`product-card__stock-value ${stockStateClass}`}
-                    >
-                        {isOutOfStock ? 'Out of stock' : `${stock} left`}
+            <div className="menu-card__body">
+                <div className="menu-card__meta">
+                    <span className="menu-card__category">{category}</span>
+                    <span className={`menu-card__stock ${stockStateClass}`}>
+                        {isOutOfStock ? 'Sold out' : `${stock} available`}
                     </span>
-                </section>
+                </div>
 
-                <section className="product-card__price-wrapper">
-                    <span className="product-card__price-label">Price:</span>
-                    {hasDiscount ? (
-                        <div className="product-card__price-group">
-                            <del className="product-card__old-price">
-                                ${price}
+                <div className="menu-card__header">
+                    <h3 className="menu-card__title">{productName}</h3>
+
+                    <div className="menu-card__price-group">
+                        {hasDiscount && (
+                            <del className="menu-card__old-price">
+                                ${price.toFixed(2)}
                             </del>
-                            <b className="product-card__new-price">
-                                ${newPrice}
-                            </b>
-                        </div>
-                    ) : (
-                        <div className="product-card__price-group">
-                            <b className="product-card__new-price">${price}</b>
-                        </div>
-                    )}
-                </section>
+                        )}
+                        <b className="menu-card__price">
+                            ${newPrice.toFixed(2)}
+                        </b>
+                    </div>
+                </div>
             </div>
-        </figure>
+
+            <div className="menu-card__footer">
+                <button
+                    type="button"
+                    className="menu-card__action menu-card__action--update"
+                    onClick={() => onUpdate?.(productId)}
+                >
+                    Update
+                </button>
+                <button
+                    type="button"
+                    className="menu-card__action menu-card__action--delete"
+                    onClick={() => onDelete?.(productId)}
+                >
+                    Delete
+                </button>
+            </div>
+        </article>
     );
 }

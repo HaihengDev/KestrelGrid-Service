@@ -3,6 +3,7 @@ import { useFetch } from '../../../../hooks/useFetch.ts';
 import type { IProduct } from '../../../../types/product.interface.ts';
 import ProductCard from './ProductCard.tsx';
 import AsyncState from '../../../commons/async-state/AsyncState.tsx';
+import './style.css';
 
 interface Prop {
     categoryId?: string;

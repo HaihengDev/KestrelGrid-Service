@@ -2,6 +2,11 @@ import type { ReactElement } from 'react';
 import type { IProduct } from '../../../../types/product.interface.ts';
 import './style.css';
 
+interface IProductCardProps extends IProduct {
+    onDelete?: (productId: IProduct['productId']) => void;
+    onUpdate?: (productId: IProduct['productId']) => void;
+}
+
 export default function ProductCard({
     productId,
     productName,
@@ -9,42 +14,87 @@ export default function ProductCard({
     stock,
     price,
     discount,
-    category
-}: IProduct): ReactElement {
-    // Calculate final price if a discount percentage exists
-    const hasDiscount = discount && discount > 0;
-    const finalPrice = hasDiscount
-        ? (price - (price * discount) / 100).toFixed(2)
+    category,
+    onDelete,
+    onUpdate,
+}: IProductCardProps): ReactElement {
+    const hasDiscount: boolean = Boolean(discount && discount > 0);
+    const finalPrice: string = hasDiscount
+        ? (price - (price * (discount ?? 0)) / 100).toFixed(2)
         : price.toFixed(2);
 
-    const isOutOfStock = stock <= 0;
+    const isOutOfStock: boolean = stock <= 0;
+    const isLowStock: boolean = stock > 0 && stock <= 5;
+
+    const stockClass: string = isOutOfStock
+        ? 'product-row__stock--out'
+        : isLowStock
+          ? 'product-row__stock--low'
+          : 'product-row__stock--in';
+
+    const stockLabel: string = isOutOfStock
+        ? 'Out of stock'
+        : isLowStock
+          ? `${stock} left`
+          : `${stock} in stock`;
 
     return (
-        <figure className={`product-card-list-view ${isOutOfStock ? 'out-of-stock' : ''}`}>
-            <div className="product-image-wrapper">
-                <img src={image} alt={`${productId} - ${productName} - ${category}`} loading="lazy" />
+        <article
+            className={`product-row ${isOutOfStock ? 'product-row--out-of-stock' : ''}`}
+            data-product-id={productId}
+        >
+            <div className="product-row__media">
+                <img
+                    className="product-row__image"
+                    src={image}
+                    alt={`${productName} - ${category}`}
+                    loading="lazy"
+                />
                 {hasDiscount && (
-                    <span className="badge-discount">-{discount}%</span>
+                    <span className="product-row__badge">-{discount}%</span>
                 )}
             </div>
 
-            <div className="product-details">
-                <span className="product-category">{productId}</span>
-                <h3 className="product-title" title={productName}>{productName}</h3>
-
-                <div className="product-meta">
-                    <span className={`stock-status ${isOutOfStock ? 'stock-empty' : 'stock-available'}`}>
-                        {isOutOfStock ? 'Out of Stock' : `${stock} in stock`}
-                    </span>
+            <div className="product-row__details">
+                <div className="product-row__meta">
+                    <span className="product-row__category">{category}</span>
+                    <span className="product-row__sku">#{productId}</span>
                 </div>
+
+                <h3 className="product-row__title" title={productName}>
+                    {productName}
+                </h3>
+
+                <span className={`product-row__stock ${stockClass}`}>
+                    {stockLabel}
+                </span>
             </div>
 
-            <div className="product-pricing">
+            <div className="product-row__pricing">
                 {hasDiscount && (
-                    <span className="original-price">${price.toFixed(2)}</span>
+                    <del className="product-row__old-price">
+                        ${price.toFixed(2)}
+                    </del>
                 )}
-                <p className="final-price">${finalPrice}</p>
+                <strong className="product-row__price">${finalPrice}</strong>
             </div>
-        </figure>
+
+            <div className="product-row__actions">
+                <button
+                    type="button"
+                    className="product-row__btn product-row__btn--update"
+                    onClick={() => onUpdate?.(productId)}
+                >
+                    Update
+                </button>
+                <button
+                    type="button"
+                    className="product-row__btn product-row__btn--delete"
+                    onClick={() => onDelete?.(productId)}
+                >
+                    Delete
+                </button>
+            </div>
+        </article>
     );
 }
