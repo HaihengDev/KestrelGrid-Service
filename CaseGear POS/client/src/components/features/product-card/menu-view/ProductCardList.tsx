@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { useFetch } from '../../../../hooks/useFetch.ts';
+import { useDelete } from '../../../../hooks/useDelete.ts';
 import type { IProduct } from '../../../../types/product.interface.ts';
 import ProductCard from './ProductCard.tsx';
 import AsyncState from '../../../commons/async-state/AsyncState.tsx';
@@ -16,9 +17,23 @@ export default function ProductCardList({ categoryId }: Prop): ReactElement {
         loading,
         refetch,
     } = useFetch<IProduct>('products');
+    const {
+        mutate: deleteProduct,
+        isPending: isDeleting,
+        error: deleteError,
+    } = useDelete('products');
+
+    const handleDelete = async (productId: string): Promise<void> => {
+        if (await deleteProduct(productId)) refetch();
+    };
 
     return (
-        <section className="product-card-list" aria-label="Product list">
+        <section
+            className="product-card-list"
+            aria-label="Product list"
+            aria-busy={isDeleting}
+        >
+            {deleteError && <p role="alert">{deleteError.message}</p>}
             <AsyncState
                 data={products}
                 error={error}
@@ -39,7 +54,10 @@ export default function ProductCardList({ categoryId }: Prop): ReactElement {
                                         key={`${product.productId}-${product.category}`}
                                         className="product-card-list__item"
                                     >
-                                        <ProductCard {...product} />
+                                        <ProductCard
+                                            {...product}
+                                            onDelete={handleDelete}
+                                        />
                                     </li>
                                 ),
                             )}

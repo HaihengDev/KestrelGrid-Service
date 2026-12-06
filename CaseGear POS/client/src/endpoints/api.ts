@@ -14,7 +14,7 @@ export class ApiError extends Error {
 }
 
 interface RequestOptions {
-  method: 'GET' | 'POST';
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal;
 }
@@ -93,4 +93,19 @@ export function create<TResponse = unknown, TBody = unknown>(
   signal?: AbortSignal,
 ): Promise<TResponse> {
   return request<TResponse>(path, { method: 'POST', body, signal });
+}
+
+export function update<TResponse = unknown, TBody = unknown>(
+  path: string,
+  body: TBody,
+  signal?: AbortSignal,
+): Promise<TResponse> {
+  return request<TResponse>(path, { method: 'PUT', body, signal });
+}
+
+export function remove<TResponse = unknown>(
+  path: string,
+  signal?: AbortSignal,
+): Promise<TResponse> {
+  return request<TResponse>(path, { method: 'DELETE', signal });
 }
