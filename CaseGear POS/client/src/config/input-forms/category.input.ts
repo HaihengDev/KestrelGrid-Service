@@ -6,17 +6,20 @@ export const categoryInputs: IForm[] = [
         label: 'Category Id: ',
         type: 'text',
         name: 'categoryId',
+        placeholder: 'CAT001',
     },
     {
         id: 'category-name',
         label: 'Category Name: ',
         type: 'text',
         name: 'categoryName',
+        placeholder: 'Video Game',
     },
     {
         id: 'category-image',
         label: 'Category Image: ',
         type: 'text',
         name: 'categoryImage',
+        placeholder: 'http://text-category-image.jpg',
     },
 ];

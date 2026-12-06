@@ -50,7 +50,7 @@ export default function ProductCard({
 
             <div className="menu-card__body">
                 <div className="menu-card__meta">
-                    <span className="menu-card__category">{category}</span>
+                    <span className="menu-card__category">{productId}</span>
                     <span className={`menu-card__stock ${stockStateClass}`}>
                         {isOutOfStock ? 'Sold out' : `${stock} available`}
                     </span>

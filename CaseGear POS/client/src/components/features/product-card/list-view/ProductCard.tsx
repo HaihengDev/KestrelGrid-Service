@@ -57,8 +57,8 @@ export default function ProductCard({
 
             <div className="product-row__details">
                 <div className="product-row__meta">
-                    <span className="product-row__category">{category}</span>
-                    <span className="product-row__sku">#{productId}</span>
+                    <span className="product-row__category">{productId}</span>
+                    <span className="product-row__sku">#{category}</span>
                 </div>
 
                 <h3 className="product-row__title" title={productName}>
