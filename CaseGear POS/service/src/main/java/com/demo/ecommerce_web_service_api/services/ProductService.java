@@ -1,13 +1,17 @@
 package com.demo.ecommerce_web_service_api.services;
 
 import com.demo.ecommerce_web_service_api.models.Product;
+import com.demo.ecommerce_web_service_api.exceptions.ResourceNotFoundException;
 import com.demo.ecommerce_web_service_api.repositories.ProductRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ProductService extends BaseService<Product>{
+  private final ProductRepository productRepository;
+
   public ProductService(ProductRepository repository) {
     super(repository);
+    this.productRepository = repository;
   }
 
   @Override
@@ -23,5 +27,10 @@ public class ProductService extends BaseService<Product>{
     product.setCategory(newData.getCategory());
 
     return repository.save(product);
+  }
+
+  public Product getProductById(String id) {
+    return productRepository.findByProductId(id)
+      .orElseThrow(() -> new ResourceNotFoundException("Product not found with productId: " + id));
   }
 }

@@ -32,6 +32,8 @@ public abstract class BaseService<T> {
   }
 
   public void delete(String id) {
-    repository.deleteById(id);
+    T data = getById(id);
+
+    repository.delete(data);
   }
 }
