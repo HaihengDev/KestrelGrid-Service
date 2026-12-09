@@ -1,0 +1,47 @@
+import 'package:material_ui/material_ui.dart';
+
+class StartScreen extends StatelessWidget {
+  const StartScreen({key}) : super(key: key);
+
+  @override
+  Widget build(context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(color: Colors.white),
+      child: Column(
+        spacing: 24,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Column(
+            children: [
+              SizedBox(height: 40),
+              Image.asset('assets/icons/logo-container.png'),
+            ],
+          ),
+
+          Column(
+            children: [
+              Text(
+                'Gear Up',
+                style: TextStyle(
+                  color: Color.fromARGB(255, 15, 23, 42),
+                  fontSize: 36,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                'Your Setup, Upgraded',
+                style: TextStyle(
+                  color: Color.fromARGB(255, 100, 116, 139),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

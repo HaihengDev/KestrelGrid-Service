@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:app/screens/start_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({key}) : super(key: key);
@@ -6,9 +7,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(context) {
     return MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello, Flutter'))),
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(body: Center(child: StartScreen())),
     );
   }
 }
 
-void main() {}
+void main() {
+  runApp(const MyApp());
+}
