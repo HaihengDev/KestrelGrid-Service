@@ -39,11 +39,17 @@ class StartScreen extends StatelessWidget {
 
             OutlinedButton(
               onPressed: () {},
-              style: OutlinedButton.styleFrom(backgroundColor: Colors.blue),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Color.fromRGBO(37, 99, 234, 1),
+                foregroundColor: Colors.white,
+              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Go to app'),
+                  Text(
+                    'Go to app',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_right_alt),
                 ],
