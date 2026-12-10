@@ -8,7 +8,7 @@ class StartScreen extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: BoxDecoration(color: Colors.white),
+      decoration: BoxDecoration(color: Color.fromRGBO(248, 250, 252, 1)),
       child: Center(
         child: Column(
           spacing: 24,

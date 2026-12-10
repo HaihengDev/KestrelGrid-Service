@@ -7,6 +7,9 @@ class SignUpScreen extends StatelessWidget {
   Widget build(context) {
     return SafeArea(
       child: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(color: Color.fromRGBO(248, 250, 252, 1)),
         padding: EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           spacing: 16,
@@ -58,6 +61,34 @@ class SignUpScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 8),
+                      TextField(
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: Color.fromRGBO(241, 245, 249, 1),
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 10),
+                Align(
+                  alignment: AlignmentGeometry.topLeft,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Password',
+                        style: TextStyle(
+                          color: Color.fromRGBO(15, 23, 42, 1),
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 10),
                       TextField(
                         decoration: InputDecoration(
                           filled: true,
