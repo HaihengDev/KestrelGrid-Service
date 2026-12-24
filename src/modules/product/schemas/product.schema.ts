@@ -21,7 +21,7 @@ export class Product {
   discount: number;
 
   @Prop({required: true})
-  price: number;
+  basePrice: number;
 
   @Prop({required: true})
   category: string;
