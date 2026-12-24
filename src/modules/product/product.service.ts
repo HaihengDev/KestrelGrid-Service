@@ -10,8 +10,23 @@ export class ProductService {
   ) {}
 
   async findAll(): Promise<Product[]> {
-    return await this.productModel
-      .find()
+    return await this.productModel.find().lean().exec();
+  }
+
+  async findProductsByCategory(categoryId: string): Promise<Product[]> {
+    return await this.productModel.find({ category: categoryId }).lean().exec();
+  }
+
+  async findProductsByBrand(brandId: string): Promise<Product[]> {
+    return await this.productModel.find({ brand: brandId }).lean().exec();
+  }
+
+  async findProductsByCategoryAndBrand(
+    categoryId: string,
+    brandId: string,
+  ): Promise<Product[]> {
+    return this.productModel
+      .find({ category: categoryId, brand: brandId })
       .lean()
       .exec();
   }

@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Product, ProductSchema } from './schemas/product.schema.js';
 import { ProductService } from './product.service.js';
-import { ProductsController } from './product.controller.js';
+import { ProductController } from './product.controller.js';
 
 @Module({
   imports: [
@@ -10,7 +10,7 @@ import { ProductsController } from './product.controller.js';
       { name: Product.name, schema: ProductSchema },
     ])
   ],
-  controllers: [ProductsController],
+  controllers: [ProductController],
   providers: [ProductService],
 })
 export class ProductModule {}
