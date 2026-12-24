@@ -8,7 +8,7 @@ import {MongooseModule} from '@nestjs/mongoose';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        uri: configService.getOrThrow<string>('MONGO_URI', 'mongodb://localhost:27017'),
+        uri: configService.getOrThrow<string>('MONGO_URI', 'mongodb://localhost:27017/'),
         dbName: configService.getOrThrow<string>('DB_NAME', 'krestel_grid_db'),
       })
     })

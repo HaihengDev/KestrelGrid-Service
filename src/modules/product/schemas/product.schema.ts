@@ -3,7 +3,7 @@ import {HydratedDocument} from 'mongoose';
 
 export type ProductDocument = HydratedDocument<Product>
 
-@Schema({timestamps: true, collection: 'product'})
+@Schema({timestamps: true, collection: 'products'})
 export class Product {
   @Prop({required: true, unique: true})
   productId: string;
@@ -22,6 +22,12 @@ export class Product {
 
   @Prop({required: true})
   price: number;
+
+  @Prop({required: true})
+  category: string;
+
+  @Prop({required: true})
+  brand: string;
 }
 
 export const ProductSchema = SchemaFactory.createForClass(Product);
